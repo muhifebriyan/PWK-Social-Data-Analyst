@@ -10,6 +10,7 @@ if str(BASE_DIR) not in sys.path:
 
 from storage.db import get_connection, init_db
 from main import ingest_events, run_enrichment
+from pipeline.analyst_agent import ask_analyst
 from pipeline.trend_detector import rebuild_daily_rollups
 
 st.set_page_config(page_title="PWK Social Data Analyst", layout="wide")
@@ -83,10 +84,11 @@ c2.metric("Isu Kritis", int((filtered["urgency"] == "kritis").sum()))
 c3.metric("Rata-rata Sentimen", f"{filtered['sentiment_score'].mean():.2f}")
 c4.metric("Peluang Konten High", int((filtered["content_potential"] == "high").sum()))
 
-tab1, tab2, tab3 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "Civic & Policy Intelligence",
     "Creator & Media Radar",
     "Data Explorer",
+    "AI Analyst (Tanya Data)",
 ])
 
 with tab1:
@@ -114,3 +116,40 @@ with tab2:
 with tab3:
     st.subheader("Seluruh Item Terstruktur (Silver Layer)")
     st.dataframe(filtered, width="stretch")
+
+with tab4:
+    st.subheader("Tanya PWK AI Analyst (Text-to-SQL)")
+    st.caption("Ajukan pertanyaan riset dalam Bahasa Indonesia. Jika GEMINI_API_KEY tersedia, query SQL dibuat otomatis oleh Gemini; jika belum, sistem memakai mode analitik lokal.")
+
+    preset_cols = st.columns(3)
+    preset_q = None
+    if preset_cols[0].button("Sebaran isu per kecamatan", width="stretch"):
+        preset_q = "Kecamatan mana yang paling banyak isu dan engagement-nya?"
+    if preset_cols[1].button("Peluang konten viral", width="stretch"):
+        preset_q = "Apa ide konten viral terbaik untuk kreator hari ini?"
+    if preset_cols[2].button("Daftar keluhan kritis", width="stretch"):
+        preset_q = "Tampilkan keluhan kritis dan negatif warga Purwakarta"
+
+    with st.form("ai_analyst_form"):
+        user_question = st.text_input(
+            "Pertanyaan analisis",
+            placeholder="Contoh: Topik apa yang sentimennya paling negatif di Bungursari?",
+        )
+        submitted = st.form_submit_button("Analisis Sekarang", icon=":material/analytics:", width="content")
+
+    active_question = preset_q or (user_question.strip() if submitted else "")
+    if active_question:
+        secret_key = None
+        try:
+            secret_key = st.secrets.get("GEMINI_API_KEY")
+        except Exception:
+            secret_key = None
+
+        with get_connection() as conn:
+            result = ask_analyst(active_question, conn, api_key=secret_key)
+
+        st.info(result.answer, icon=":material/smart_toy:")
+        st.caption(f"Mode eksekusi: `{result.mode}` (Read-Only DuckDB SQL)")
+        st.dataframe(result.dataframe, width="stretch")
+        with st.expander("Lihat Query SQL yang Dijalankan"):
+            st.code(result.sql, language="sql")

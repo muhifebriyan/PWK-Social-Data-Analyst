@@ -1,0 +1,42 @@
+# Semantic Layer untuk PWK Social Data Analyst
+# Mendefinisikan skema tabel DuckDB dan arti metrik bisnis/riset agar LLM Agent akurat.
+
+tables:
+  enriched_items:
+    description: "Data postingan, komentar, dan berita tentang Purwakarta yang sudah dibersihkan dan diperkaya."
+    columns:
+      id: "ID unik item terstruktur"
+      platform: "Platform sumber: tiktok, instagram, facebook, threads, youtube, google_news"
+      published_at: "Waktu publikasi konten (TIMESTAMP)"
+      clean_text: "Teks bersih setelah hapus URL dan filter spam"
+      language: "Bahasa terdeteksi: id (Indonesia), su (Sunda), mix (Campuran)"
+      civic_topic: "Topik isu: infrastruktur_lalin, layanan_publik, lingkungan_bencana, ekonomi_umkm_wisata, kebijakan_pemerintahan, sosial_keamanan, umum_lainnya"
+      sentiment_label: "Label sentimen: positif, netral, negatif"
+      sentiment_score: "Skor sentimen dari -1.0 (sangat negatif) sampai +1.0 (sangat positif)"
+      urgency: "Tingkat urgensi warga: kritis, sedang, rendah"
+      primary_location: "Kecamatan utama di Purwakarta atau 'Purwakarta (Umum)'"
+      content_potential: "Potensi untuk dijadikan konten kreator: high, medium, low"
+      angle_type: "Sudut pandang konten: keluhan_viral, debat, human_interest, edukasi, informasi"
+      hook_summary: "Ringkasan 1 kalimat siap pakai untuk hook konten"
+      engagement_score: "Skor dampak interaksi gabungan"
+
+  daily_issue_rollups:
+    description: "Agregasi harian per topik, kecamatan, dan platform beserta skor lonjakan (spike)."
+    columns:
+      issue_date: "Tanggal isu (DATE)"
+      civic_topic: "Topik isu civic"
+      primary_location: "Kecamatan/lokasi utama"
+      platform: "Platform sumber"
+      mention_count: "Jumlah sebutan/postingan pada tanggal tersebut"
+      avg_sentiment: "Rata-rata skor sentimen (-1.0 s/d +1.0)"
+      total_engagement: "Total engagement_score pada hari tersebut"
+      critical_count: "Jumlah item berstatus urgensi kritis"
+      spike_zscore: "Z-score lonjakan volume dibanding rata-rata topik (> 1.5 menandakan lonjakan signifikan)"
+
+metrics:
+  engagement_score:
+    formula: "likes * 1.0 + comments * 2.5 + shares * 3.0 + views * 0.02"
+    meaning: "Mengukur seberapa kuat sebuah isu memicu diskusi dan penyebaran warga."
+  spike_zscore:
+    formula: "(mention_count - avg_topic_mentions) / stddev_topic_mentions"
+    meaning: "Mendeteksi anomali lonjakan isu mendadak di Purwakarta."
