@@ -1,0 +1,46 @@
+# Daftar target pantauan isu sosial media Purwakarta
+# Tambahkan akun/grup/keyword lokal sesuai kebutuhan riset Anda.
+
+keywords:
+  - "Purwakarta"
+  - "Info Purwakarta"
+  - "Warga Purwakarta"
+  - "Jalan Purwakarta"
+  - "Wisata Purwakarta"
+
+sources:
+  - platform: google_news
+    source_type: rss
+    identifier: "Purwakarta"
+    category: media_lokal
+    is_active: true
+
+  - platform: tiktok
+    source_type: hashtag
+    identifier: "purwakarta"
+    category: komunitas
+    is_active: true
+
+  - platform: instagram
+    source_type: account
+    identifier: "infopurwakarta"
+    category: media_lokal
+    is_active: true
+
+  - platform: facebook
+    source_type: group
+    identifier: "forum_warga_purwakarta_sample"
+    category: komunitas
+    is_active: true
+
+  - platform: threads
+    source_type: keyword
+    identifier: "Purwakarta"
+    category: komunitas
+    is_active: true
+
+  - platform: youtube
+    source_type: keyword
+    identifier: "Purwakarta terkini"
+    category: media_lokal
+    is_active: true

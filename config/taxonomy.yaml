@@ -1,0 +1,127 @@
+# Taksonomi Konteks Lokal Purwakarta (Civic/Policy + Creator Lens)
+
+kecamatan:
+  Purwakarta:
+    aliases: ["purwakarta kota", "pwk kota", "kota purwakarta", "situ buleud", "pasar rebo", "nagri", "cipaisan", "sindangkasih", "munjuljaya"]
+  Babakancikao:
+    aliases: ["babakan cikao", "bbc", "maracang", "cigelam", "mulyamekar"]
+  Bojong:
+    aliases: ["bojong", "cibingbin", "pasirangin"]
+  Bungursari:
+    aliases: ["bungursari", "cikopo", "bic", "bukit indah city", "cibening", "cinangka", "dangdeur"]
+  Campaka:
+    aliases: ["campaka", "cikumpay", "cijaya", "cirende"]
+  Cibatu:
+    aliases: ["cibatu", "cipinang", "karyamekar"]
+  Darangdan:
+    aliases: ["darangdan", "sawit", "nagrak", "depok purwakarta"]
+  Jatiluhur:
+    aliases: ["jatiluhur", "waduk jatiluhur", "ciganea", "cikaobandung", "parakanlima", "jatimekar"]
+  Kiarapedes:
+    aliases: ["kiarapedes", "pusakamulya", "taringgul"]
+  Maniis:
+    aliases: ["maniis", "cirata", "sinargalih", "gunungkarung"]
+  Pasawahan:
+    aliases: ["pasawahan", "sawahkulon", "situ wanayasa", "parakansalam", "margahayu"]
+  Plered:
+    aliases: ["plered", "ancol plered", "cibogohilir", "citeko", "keramik plered"]
+  Pondoksalam:
+    aliases: ["pondoksalam", "salamjaya", "salammulya", "parakansalam"]
+  Sukatani:
+    aliases: ["sukatani", "cianting", "malangnengah", "cilalawi"]
+  Sukasari:
+    aliases: ["sukasari", "parungbanteng", "kutamanah"]
+  Tegalwaru:
+    aliases: ["tegalwaru", "paranggombong", "parang gombong", "batutumpang", "warungjeruk", "gunung bongkok", "gunung parang"]
+  Wanayasa:
+    aliases: ["wanayasa", "situ wanayasa", "sumurugul", "taringgul", "nangerang"]
+
+landmarks_umum:
+  - "sadang"
+  - "tol cipularang"
+  - "cikampek"
+  - "alun-alun purwakarta"
+  - "taman air mancur sri baduga"
+  - "rsud bayu asih"
+  - "stasiun purwakarta"
+  - "pasar jumat"
+  - "pasar leuwi panjang"
+
+civic_topics:
+  infrastruktur_lalin:
+    label: "Infrastruktur & Lalu Lintas"
+    keywords: ["jalan rusak", "jalan ruksak", "berlubang", "macet", "pju", "lampu jalan", "jembatan", "trotoar", "banjir jalan", "truk tambang", "odol", "kecelakaan", "tol"]
+  layanan_publik:
+    label: "Layanan Publik & Kesehatan"
+    keywords: ["pdam", "air mati", "cai paeh", "listrik", "pln", "rsud", "puskesmas", "bpjs", "ktp", "disdukcapil", "pelayanan", "antre", "pungli"]
+  lingkungan_bencana:
+    label: "Lingkungan & Bencana"
+    keywords: ["sampah", "bau", "limbah", "tpa", "banjir", "caah", "longsor", "angin kencang", "sungai", "citarum", "keruh", "polusi"]
+  ekonomi_umkm_wisata:
+    label: "Ekonomi, UMKM & Pariwisata"
+    keywords: ["umkm", "kuliner", "sate maranggi", "wisata", "tiket masuk", "parkir liar", "loker", "pabrik", "phk", "umk", "harga beras", "sembako", "pedagang"]
+  kebijakan_pemerintahan:
+    label: "Kebijakan & Pemerintahan"
+    keywords: ["bupati", "pemkab", "dprd", "anggaran", "apbd", "perda", "kebijakan", "kdm", "om zein", "pemda", "satpol pp", "dishub"]
+  sosial_keamanan:
+    label: "Sosial & Keamanan"
+    keywords: ["tawuran", "geng motor", "maling", "curanmor", "begal", "ormas", "demo", "viral", "meresahkan", "kriminal"]
+
+sentiment_lexicon:
+  negative_local:
+    - "ruksak"
+    - "parah"
+    - "paeh"
+    - "hese"
+    - "bau"
+    - "macet"
+    - "kecewa"
+    - "pungli"
+    - "meresahkan"
+    - "lambat"
+    - "percuma"
+    - "bobrok"
+    - "kacau"
+    - "mengeluh"
+    - "keluhan"
+    - "protes"
+    - "bahaya"
+    - "korban"
+  positive_local:
+    - "alus"
+    - "hade"
+    - "bagus"
+    - "mantap"
+    - "keren"
+    - "lancar"
+    - "ramai"
+    - "bersih"
+    - "membantu"
+    - "terbantu"
+    - "apresiasi"
+    - "solusi"
+    - "sukses"
+    - "indah"
+  urgency_high_markers:
+    - "darurat"
+    - "korban"
+    - "ambruk"
+    - "putus"
+    - "banjir"
+    - "caah"
+    - "longsor"
+    - "tawuran"
+    - "begal"
+    - "viral"
+    - "tolong"
+    - "segera"
+
+spam_patterns:
+  - "slot gacor"
+  - "maxwin"
+  - "judi online"
+  - "deposit pulsa"
+  - "wa.me/"
+  - "open bo"
+  - "cek bio aku"
+  - "link di bio"
